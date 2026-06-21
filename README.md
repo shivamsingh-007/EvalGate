@@ -2,6 +2,10 @@
 
 > Teams ship prompt changes blind — I built the CI/CD layer that catches regressions before users do.
 
+<p align="center">
+  <img src="docs/assets/architecture-flow.svg" width="800" alt="Pipeline Architecture Flow">
+</p>
+
 ## Problem
 
 Prompt changes are the most common cause of LLM quality regressions. A harmless-looking edit to a system prompt can flip category assignments, degrade summary faithfulness, or introduce silent failures. Most teams have no safety net — prompts ship to production with no evaluation, no diff, and no rollback signal.
@@ -14,23 +18,6 @@ Without a regression gate, a bad prompt change reaches every user before anyone 
 
 A CI/CD-style regression detection system for LLM features that evaluates prompt and model changes against a human-curated golden dataset, compares results to the previous approved baseline, generates HTML diff reports, sends Slack alerts, and blocks merges on critical regressions before degraded outputs reach production.
 
-## Architecture
-
-```
-Prompt YAML change → PR triggers workflow
-                           ↓
-                    Docker build → Async eval (75 cases)
-                           ↓
-           ┌─────────────────┬────────────────┐
-           ↓                 ↓                ↓
-     Compare with      Write gate        Post PR
-     SQLite baseline   decision +        comment
-                       PR comment        + artifact
-                           ↓
-                    Critical? → Fail job → Block merge
-                    Warn?     → Pass job → Alert Slack
-```
-
 ### Core Components
 
 - **Prompt versioning** — Prompts are YAML artifacts with version metadata, category definitions, and few-shot examples, treated as deployable config.
@@ -41,29 +28,21 @@ Prompt YAML change → PR triggers workflow
 - **Slack alerts** — Pass/warn/critical notifications with headline numbers and deep link to the full report.
 - **GitHub Actions gate** — Workflow triggers on `prompts/**`, `app/**`, or `datasets/**`, posts a structured verdict on the PR, fails the job on critical regressions.
 
-### Gate Policy
+## Gate Policy
 
-| Status | Condition | Job | Merge |
-|--------|-----------|-----|-------|
-| PASS | No significant regressions | Pass | Allowed |
-| WARN | Pass rate drop >= 3% | Pass | Allowed |
-| CRITICAL | Pass rate drop >= 8%, priority category drop >= 8%, or 5+ regressions | Fail | Blocked |
+<p align="center">
+  <img src="docs/assets/gate-policy.svg" width="700" alt="Gate Policy Decision Matrix">
+</p>
+
+## Architecture
+
+<p align="center">
+  <img src="docs/assets/system-architecture.svg" width="850" alt="System Architecture Module Map">
+</p>
 
 ## Outcome
 
 Prompt changes became measurable, reviewable, and blockable — the same engineering hygiene every code change gets, applied to LLM configuration.
-
-## Visuals
-
-> *(Placeholder — insert Loom link and screenshots here)*
-
-A 3-minute demo walkthrough:
-
-1. Editing the prompt YAML in a PR (0:20)
-2. GitHub Actions triggering on `prompts/**` (0:50)
-3. Run result with pass/warn/fail and blocked merge (1:20)
-4. Slack alert with headline numbers (1:55)
-5. HTML diff report: scorecard, regressions, trend chart, 7-run drift (2:30)
 
 ## Repository Map
 
@@ -76,6 +55,7 @@ app/storage/               → SQLite persistence, dataset loading
 app/observability/         → Langfuse tracing
 datasets/golden/           → 75 human-curated cases (JSONL)
 prompts/                   → versioned prompt configs (YAML)
+docs/assets/               → SVG architecture diagrams
 Dockerfile                 → multi-stage containerized eval stack
 compose.yaml               → local Docker runs
 ```
