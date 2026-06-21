@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="blueB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="purpleB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b1f6e"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="greenB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="amberB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#713f12"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="redB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7f1d1d"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="520" rx="16" fill="url(#bg3)"/>
+
+  <text x="450" y="36" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">System Architecture — Module Map</text>
+  <line x1="200" y1="48" x2="700" y2="48" stroke="#334155" stroke-width="1"/>
+
+  <!-- Row 1: Input layer -->
+  <rect x="55" y="72" width="370" height="90" rx="10" fill="url(#blueB)" stroke="#3b82f6" stroke-width="1"/>
+  <text x="240" y="96" text-anchor="middle" fill="#60a5fa" font-size="11" font-weight="600" letter-spacing="1">INPUT LAYER</text>
+  <text x="110" y="118" fill="#e2e8f0" font-size="12" font-weight="600">📝 prompts/</text>
+  <text x="110" y="136" fill="#94a3b8" font-size="11">Versioned YAML configs (category defs,</text>
+  <text x="110" y="150" fill="#94a3b8" font-size="11">few-shot examples, model params)</text>
+  <text x="300" y="118" fill="#e2e8f0" font-size="12" font-weight="600">📊 datasets/golden/</text>
+  <text x="300" y="136" fill="#94a3b8" font-size="11">75 human-curated cases</text>
+  <text x="300" y="150" fill="#94a3b8" font-size="11">(JSONL, Pydantic v2 contracts)</text>
+
+  <rect x="475" y="72" width="370" height="90" rx="10" fill="url(#purpleB)" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="660" y="96" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="600" letter-spacing="1">EVALUATION ENGINE</text>
+  <text x="500" y="118" fill="#e2e8f0" font-size="12" font-weight="600">⚡ async_runner.py</text>
+  <text x="500" y="136" fill="#94a3b8" font-size="11">Concurrent Claude API calls (semaphore=8)</text>
+  <text x="500" y="150" fill="#94a3b8" font-size="11">Ragas faithfulness scoring · Token/latency capture</text>
+  <text x="670" y="118" fill="#e2e8f0" font-size="12" font-weight="600">📐 metrics.py</text>
+  <text x="670" y="136" fill="#94a3b8" font-size="11">Category match + faithfulness threshold</text>
+
+  <!-- Connector arrows -->
+  <line x1="240" y1="162" x2="240" y2="185" stroke="#334155" stroke-width="1"/>
+  <line x1="660" y1="162" x2="660" y2="185" stroke="#334155" stroke-width="1"/>
+  <line x1="240" y1="185" x2="660" y2="185" stroke="#334155" stroke-width="1"/>
+  <line x1="660" y1="185" x2="660" y2="210" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowWhite)"/>
+
+  <!-- Row 2: Comparison + Storage -->
+  <rect x="55" y="218" width="370" height="85" rx="10" fill="url(#greenB)" stroke="#22c55e" stroke-width="1"/>
+  <text x="240" y="242" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="600" letter-spacing="1">DIFF &amp; STORAGE</text>
+  <text x="80" y="264" fill="#e2e8f0" font-size="12" font-weight="600">🔍 comparison.py</text>
+  <text x="80" y="282" fill="#94a3b8" font-size="11">Run-to-run diff: regressions, improvements,</text>
+  <text x="80" y="296" fill="#94a3b8" font-size="11">per-category deltas, drift detection</text>
+  <text x="300" y="264" fill="#e2e8f0" font-size="12" font-weight="600">💾 sqlite.py</text>
+  <text x="300" y="282" fill="#94a3b8" font-size="11">Persistent run history</text>
+  <text x="300" y="296" fill="#94a3b8" font-size="11">Baseline comparison</text>
+
+  <rect x="475" y="218" width="370" height="85" rx="10" fill="url(#amberB)" stroke="#f59e0b" stroke-width="1"/>
+  <text x="660" y="242" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="600" letter-spacing="1">REPORTING LAYER</text>
+  <text x="500" y="264" fill="#e2e8f0" font-size="12" font-weight="600">📄 report_renderer.py</text>
+  <text x="500" y="282" fill="#94a3b8" font-size="11">Self-contained HTML: scorecard, diff cards,</text>
+  <text x="500" y="296" fill="#94a3b8" font-size="11">trend chart (Canvas), 7-run MA drift</text>
+  <text x="680" y="264" fill="#e2e8f0" font-size="12" font-weight="600">📢 slack_notifier.py</text>
+  <text x="680" y="282" fill="#94a3b8" font-size="11">Webhook payload with headline numbers</text>
+
+  <!-- Connector -->
+  <line x1="450" y1="303" x2="450" y2="330" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowWhite)"/>
+
+  <!-- Row 3: CI/CD Gate -->
+  <rect x="180" y="340" width="540" height="70" rx="10" fill="url(#redB)" stroke="#ef4444" stroke-width="1"/>
+  <text x="450" y="366" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="600" letter-spacing="1">CI/CD GATE</text>
+  <text x="215" y="388" fill="#e2e8f0" font-size="12" font-weight="600">🐙 prompt-regression-gate.yml</text>
+  <text x="215" y="402" fill="#94a3b8" font-size="11">Path-filtered trigger · Docker build · PR comment · Artifact upload</text>
+  <text x="500" y="388" fill="#e2e8f0" font-size="12" font-weight="600">🚪 ci_entrypoint.py</text>
+  <text x="500" y="402" fill="#94a3b8" font-size="11">CLI wrapper · gate_decision.json · pr_comment.json</text>
+
+  <!-- Bottom: Observability -->
+  <rect x="250" y="435" width="400" height="55" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="450" y="458" text-anchor="middle" fill="#64748b" font-size="11" font-weight="600" letter-spacing="1">OBSERVABILITY</text>
+  <text x="340" y="478" text-anchor="middle" fill="#94a3b8" font-size="11">📈 Langfuse tracing</text>
+  <text x="500" y="478" text-anchor="middle" fill="#94a3b8" font-size="11">📦 DeepEval artifacts</text>
+
+  <line x1="450" y1="410" x2="450" y2="435" stroke="#334155" stroke-width="1"/>
+</svg>

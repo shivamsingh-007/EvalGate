@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="yellowGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" rx="16" fill="url(#bg2)"/>
+
+  <text x="400" y="36" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">Gate Policy — Decision Matrix</text>
+  <line x1="200" y1="48" x2="600" y2="48" stroke="#334155" stroke-width="1"/>
+
+  <!-- Headers -->
+  <rect x="40" y="72" width="180" height="40" rx="8" fill="#334155"/>
+  <text x="130" y="97" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Condition</text>
+
+  <rect x="240" y="72" width="140" height="40" rx="8" fill="#334155"/>
+  <text x="310" y="97" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Status</text>
+
+  <rect x="400" y="72" width="140" height="40" rx="8" fill="#334155"/>
+  <text x="470" y="97" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Job</text>
+
+  <rect x="560" y="72" width="200" height="40" rx="8" fill="#334155"/>
+  <text x="660" y="97" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Merge</text>
+
+  <!-- Pass Row -->
+  <rect x="40" y="130" width="180" height="80" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+  <text x="130" y="162" text-anchor="middle" fill="#e2e8f0" font-size="12">No significant regression</text>
+  <text x="130" y="180" text-anchor="middle" fill="#94a3b8" font-size="11">Pass rate drop &lt; 3%</text>
+  <text x="130" y="196" text-anchor="middle" fill="#94a3b8" font-size="11">No priority category hit</text>
+
+  <rect x="240" y="130" width="140" height="80" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+  <text x="310" y="166" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="700">✅ PASS</text>
+  <text x="310" y="186" text-anchor="middle" fill="#94a3b8" font-size="11">No action needed</text>
+
+  <rect x="400" y="130" width="140" height="80" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+  <text x="470" y="166" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="700">Pass</text>
+  <text x="470" y="186" text-anchor="middle" fill="#94a3b8" font-size="11">Exit code 0</text>
+
+  <rect x="560" y="130" width="200" height="80" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+  <text x="660" y="166" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="700">✅ Allowed</text>
+  <text x="660" y="186" text-anchor="middle" fill="#94a3b8" font-size="11">PR can be merged</text>
+
+  <!-- Warn Row -->
+  <rect x="40" y="230" width="180" height="80" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+  <text x="130" y="262" text-anchor="middle" fill="#e2e8f0" font-size="12">Pass rate drop ≥ 3%</text>
+  <text x="130" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">But &lt; 8% overall</text>
+  <text x="130" y="296" text-anchor="middle" fill="#94a3b8" font-size="11">Regressions &lt; 5</text>
+
+  <rect x="240" y="230" width="140" height="80" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+  <text x="310" y="266" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">⚠️ WARN</text>
+  <text x="310" y="286" text-anchor="middle" fill="#94a3b8" font-size="11">Slack alert sent</text>
+
+  <rect x="400" y="230" width="140" height="80" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+  <text x="470" y="266" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Pass</text>
+  <text x="470" y="286" text-anchor="middle" fill="#94a3b8" font-size="11">Exit code 0</text>
+
+  <rect x="560" y="230" width="200" height="80" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+  <text x="660" y="266" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">⚠️ Allowed</text>
+  <text x="660" y="286" text-anchor="middle" fill="#94a3b8" font-size="11">Review recommended</text>
+
+  <!-- Critical Row -->
+  <rect x="40" y="330" width="180" height="80" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1"/>
+  <text x="130" y="358" text-anchor="middle" fill="#e2e8f0" font-size="12">Pass rate drop ≥ 8%</text>
+  <text x="130" y="374" text-anchor="middle" fill="#fca5a5" font-size="12">OR priority cat. drop ≥ 8%</text>
+  <text x="130" y="390" text-anchor="middle" fill="#fca5a5" font-size="12">OR 5+ regressions</text>
+
+  <rect x="240" y="330" width="140" height="80" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1"/>
+  <text x="310" y="366" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="700">🚫 CRITICAL</text>
+  <text x="310" y="386" text-anchor="middle" fill="#94a3b8" font-size="11">Slack alert sent</text>
+
+  <rect x="400" y="330" width="140" height="80" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1"/>
+  <text x="470" y="366" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="700">Fail</text>
+  <text x="470" y="386" text-anchor="middle" fill="#94a3b8" font-size="11">Exit code 1</text>
+
+  <rect x="560" y="330" width="200" height="80" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1"/>
+  <text x="660" y="366" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="700">🚫 Blocked</text>
+  <text x="660" y="386" text-anchor="middle" fill="#94a3b8" font-size="11">Branch protection blocks merge</text>
+
+  <!-- Footer note -->
+  <rect x="100" y="435" width="600" height="40" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="400" y="460" text-anchor="middle" fill="#64748b" font-size="11">Priority categories: billing, account_access — any regression ≥ 8% in these → auto-CRITICAL</text>
+</svg>
