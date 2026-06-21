@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "model-regression-detection"
+version = "0.1.0"
+description = "Support email classifier with versioned prompt configs and CI-grade contracts"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "anthropic>=0.50",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+eval = [
+    "ragas>=0.1",
+    "deepeval>=0.20",
+    "langfuse>=2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"

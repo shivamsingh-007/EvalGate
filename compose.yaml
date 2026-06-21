@@ -1,0 +1,12 @@
+services:
+  eval:
+    build:
+      context: .
+    env_file:
+      - .env
+    volumes:
+      - ./artifacts:/app/artifacts
+    command: >
+      python -m app.pipeline.ci_entrypoint
+      --dataset datasets/golden/support_email_classifier/v1.0.0.jsonl
+      --output-dir artifacts

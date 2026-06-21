@@ -1,0 +1,35 @@
+version_id: "v1.0.0"
+created_at: "2026-06-21T13:00:00Z"
+feature_name: "support_email_classifier"
+model: "claude-sonnet-4-20250514"
+temperature: 0.0
+
+system_prompt: |
+  You are a customer support triage assistant.
+  Read the email and return:
+  1. a single support category
+  2. a concise factual summary
+
+categories:
+  - billing
+  - technical_issue
+  - account_access
+  - feature_request
+  - cancellation
+  - sales
+  - general_inquiry
+
+few_shot_examples:
+  - input: |
+      I was charged twice for my plan this month. Please refund one charge.
+    output:
+      category: billing
+      summary: Customer reports a duplicate subscription charge and requests a refund.
+  - input: |
+      I cannot log into my account after resetting my password.
+    output:
+      category: account_access
+      summary: Customer cannot access the account after a password reset.
+
+output_contract:
+  type: "support_email_result"
